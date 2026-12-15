@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Grammar Quiz — 9 клас</title>
+<style>
+:root{--bg:#101827;--panel:#1b2940;--panel2:#243550;--text:#f4f7fb;--muted:#b7c5d8;--accent:#69b7ff;--good:#49d49a;--bad:#ff7777}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at top,#1c3554,#0d1523 65%);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;color:var(--muted);font-size:clamp(14px,1.5vw,20px)}
+main{width:min(1100px,92vw);margin:2vh auto 5vh}
+.topline{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:16px;color:var(--muted);font-size:clamp(14px,1.5vw,20px)}
+.track{height:9px;background:#34445b;border-radius:20px;overflow:hidden;margin-bottom:clamp(22px,4vh,42px)}.fill{height:100%;background:var(--accent);width:0;transition:.25s}
+.card{background:rgba(27,41,64,.96);border:1px solid #405575;border-radius:24px;padding:clamp(22px,4vw,48px);box-shadow:0 20px 60px #0005}
+.tag{color:var(--accent);font-weight:bold;letter-spacing:2px;font-size:clamp(13px,1.3vw,18px)}
+h1{font-size:clamp(30px,5vw,58px);line-height:1.12;margin:18px 0 30px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.answer{background:var(--panel2);border:2px solid #435976;border-radius:16px;padding:20px;text-align:left;color:var(--text);font-size:clamp(19px,2.5vw,30px);cursor:pointer;min-height:85px;transition:.15s}
+.answer:hover{border-color:var(--accent);transform:translateY(-2px)}.answer.selected{border-color:var(--accent);background:#244b70}.answer.correct{border-color:var(--good);background:#164b3b}.answer.wrong{border-color:var(--bad);background:#572d38}
+.letter{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#405675;margin-right:12px;font-weight:bold}
+.feedback{font-size:clamp(17px,2vw,24px);line-height:1.45;margin-top:24px;padding:18px;border-radius:14px;background:#111d2e;color:var(--muted);display:none}.feedback.show{display:block}
+.controls{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap}
+button.control{border:0;border-radius:12px;padding:15px 22px;font-size:18px;font-weight:bold;cursor:pointer;background:var(--accent);color:#071525}
+button.secondary{background:#34445b;color:var(--text)}button:disabled{opacity:.4;cursor:not-allowed}
+.small{color:var(--muted);font-size:15px}.center{text-align:center}.hide{display:none!important}
+.score{font-size:clamp(52px,9vw,100px);font-weight:bold;color:var(--good);margin:15px}
+@media(max-width:650px){
+ body{min-height:100svh}
+ header{padding:12px 4vw;gap:8px;font-size:12px}
+ main{width:94vw;margin:1vh auto 3vh}
+ .topline{font-size:14px}
+ .card{padding:18px;border-radius:18px}
+ h1{font-size:clamp(26px,8vw,38px);margin:14px 0 22px}
+ .answers{grid-template-columns:1fr;gap:10px}
+ .answer{min-height:58px;padding:14px;font-size:18px;border-radius:13px}
+ .letter{width:32px;height:32px;margin-right:9px}
+ .controls{gap:9px}
+ .controls button{flex:1;padding:13px 10px;font-size:15px}
+ .small{font-size:12px}
+ .feedback{font-size:16px;padding:14px}
+}
+@media print{body{background:white;color:black}.card{box-shadow:none;background:white;color:black}}
+</style>
+</head>
+<body>
+<header><strong>ENGLISH GRAMMAR · 9 КЛАС</strong><span>Класна вікторина · 30 питань</span></header>
+<main>
+<section id="quiz">
+ <div class="topline"><span id="counter">Питання 1 із 30</span><span id="points">Правильних: 0</span></div>
+ <div class="track"><div class="fill" id="progress"></div></div>
+ <div class="card">
+  <div class="tag" id="topic">GRAMMAR CHALLENGE</div>
+  <h1 id="question"></h1>
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback"></div>
+  <div class="controls">
+   <button class="control secondary" id="reveal">Показати відповідь</button>
+   <span class="small">Керування: ← / → або клавіші 1–4</span>
+   <button class="control" id="next" disabled>Наступне →</button>
+  </div>
+ </div>
+ <p class="small center">На телефоні натискай варіанти пальцем. На ноутбуці натисни F11 для повноекранного режиму.</p>
+</section>
+<section id="finish" class="card center hide">
+ <div class="tag">QUIZ COMPLETED</div><h1>Вікторину завершено!</h1>
+ <div class="score" id="finalScore">0/30</div><h2 id="message"></h2>
+ <p class="small" id="percent"></p>
+ <button class="control" onclick="restart()">Почати знову</button>
+</section>
+</main>
+<script>
+const qs=[
+["Present Simple","She ___ to school every day.",["go","goes","going","gone"],1,"З he/she/it у Present Simple додаємо до дієслова -s або -es."],
+["Present Continuous","Look! It ___ outside.",["rains","is raining","rained","has rained"],1,"Present Continuous описує дію, що відбувається зараз. Look! — підказка."],
+["Past Simple","I ___ my homework yesterday.",["do","have done","did","am doing"],2,"Yesterday вказує на Past Simple."],
+["Present Perfect","We ___ in London since 2020.",["live","lived","have lived","are living"],2,"Since + момент початку часто вживається з Present Perfect."],
+["Past Continuous","When I came home, my mother ___ dinner.",["cooked","was cooking","has cooked","cooks"],1,"Past Continuous показує дію в процесі в певний момент у минулому."],
+["Future Continuous","Tomorrow at 5 p.m. I ___ football.",["play","will play","will be playing","played"],2,"Future Continuous: will be + дієслово-ing."],
+["First Conditional","If it rains, we ___ at home.",["stay","will stay","would stay","stayed"],1,"First Conditional: If + Present Simple, will + дієслово."],
+["Second Conditional","If I were rich, I ___ a big house.",["buy","will buy","would buy","bought"],2,"Second Conditional: If + Past Simple, would + початкова форма дієслова."],
+["Passive Voice","The book ___ by millions of people.",["reads","is read","read","is reading"],1,"Present Simple Passive: am/is/are + V3."],
+["Passive Voice","This house ___ in 1990.",["built","was built","is building","has build"],1,"Past Simple Passive: was/were + V3."],
+["Reported Speech","She said that she ___ tired.",["is","was","will be","has been"],1,"У типовому узгодженні часів is змінюється на was."],
+["Reported Questions","He asked me where I ___.",["live","lived","will live","am living"],1,"У непрямому питанні порядок слів прямий; час часто зміщується назад."],
+["Modal Verbs","You ___ wear a seat belt. It's the law.",["might","must","could","would"],1,"Must виражає обов'язок або правило."],
+["Modal Verbs","You ___ smoke here. It's forbidden.",["mustn't","don't have to","should","may"],0,"Mustn't означає заборону. Don't have to означає відсутність необхідності."],
+["Gerund","I enjoy ___ books.",["read","to read","reading","reads"],2,"Після enjoy вживається герундій — дієслово із закінченням -ing."],
+["Infinitive","She decided ___ a new language.",["learning","learn","to learn","learned"],2,"Після decide вживається інфінітив із to."],
+["Superlatives","This is the ___ film I've ever seen.",["good","better","best","well"],2,"Good — irregular: good, better, the best."],
+["Comparatives","My brother is ___ than me.",["tall","taller","tallest","more tall"],1,"Для короткого прикметника додаємо -er: tall → taller."],
+["Relative Pronouns","That's the girl ___ won the competition.",["which","where","who","whose"],2,"Who використовуємо щодо людей."],
+["Relative Pronouns","This is the place ___ we met.",["who","where","which","whose"],1,"Where використовуємо, коли йдеться про місце."],
+["Some / Any","There isn't ___ milk in the fridge.",["some","many","any","a few"],2,"Any зазвичай вживається в заперечних реченнях."],
+["Much / Many","How ___ apples do you need?",["much","many","little","any"],1,"Many вживаємо з обчислюваними іменниками у множині."],
+["Present Perfect","She has ___ finished her project.",["yet","already","ever","since"],1,"Already означає «вже» і часто вживається в стверджувальних реченнях."],
+["Present Perfect","I haven't seen him ___.",["already","just","yet","ever"],2,"Yet часто вживається в запереченнях і питаннях у значенні «ще»."],
+["Question Tags","You are a student, ___?",["are you","aren't you","do you","isn't it"],1,"Після стверджувального речення ставимо заперечний question tag."],
+["Neither / Nor","Neither Tom nor Jack ___ here.",["are","were","is","be"],2,"У цій конструкції дієслово зазвичай узгоджується з найближчим підметом: Jack — однина."],
+["Wish","I wish I ___ speak English fluently.",["can","could","will","am"],1,"Could після wish виражає бажання щодо теперішньої ситуації."],
+["Past Perfect","By the time we arrived, the train ___.",["leaves","has left","had left","left"],2,"Past Perfect показує, що дія завершилася до іншої дії в минулому."],
+["Should","You ___ see a doctor if you feel ill.",["should","mustn't","can't","would"],0,"Should використовується для поради або рекомендації."],
+["Prepositions","I am interested ___ learning English.",["on","at","in","for"],2,"Правильне словосполучення: interested in."]
+];
+let i=0,score=0,chosen=null,revealed=false;
+const $=id=>document.getElementById(id);
+function render(){
+ chosen=null;revealed=false;
+ $("counter").textContent=`Питання ${i+1} із ${qs.length}`;
+ $("points").textContent=`Правильних: ${score}`;
+ $("progress").style.width=`${i/qs.length*100}%`;
+ $("topic").textContent=qs[i][0].toUpperCase();
+ $("question").textContent=qs[i][1];
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("next").disabled=true;$("next").textContent=i===qs.length-1?"Результат →":"Наступне →";
+ $("reveal").disabled=false;
+ $("answers").innerHTML="";
+ qs[i][2].forEach((a,n)=>{
+  const b=document.createElement("button");b.className="answer";
+  b.innerHTML=`<span class="letter">${"ABCD"[n]}</span>${a}`;
+  b.onclick=()=>select(n);$("answers").appendChild(b);
+ });
+}
+function select(n){
+ if(revealed)return;
+ chosen=n;
+ [...$("answers").children].forEach((b,k)=>b.classList.toggle("selected",k===n));
+ $("next").disabled=false;
+}
+function showAnswer(){
+ if(revealed)return;
+ revealed=true;const correct=qs[i][3],right=chosen===correct;
+ if(right)score++;
+ [...$("answers").children].forEach((b,k)=>{
+  if(k===correct)b.classList.add("correct");
+  else if(k===chosen)b.classList.add("wrong");
+ });
+ $("feedback").innerHTML=(right?"<strong style='color:var(--good)'>Правильно!</strong> ":"<strong style='color:var(--bad)'>Правильна відповідь: "+ "ABCD"[correct]+". "+qs[i][2][correct]+".</strong> ")+qs[i][4];
+ $("feedback").classList.add("show");$("points").textContent=`Правильних: ${score}`;
+ $("next").disabled=false;$("reveal").disabled=true;
+}
+function next(){
+ if(!revealed)return;
+ i++;
+ if(i>=qs.length){
+  $("quiz").classList.add("hide");$("finish").classList.remove("hide");
+  $("finalScore").textContent=`${score}/${qs.length}`;
+  $("percent").textContent=`Правильних відповідей: ${Math.round(score/qs.length*100)}%`;
+  $("message").textContent=score>=27?"Чудово!":score>=22?"Дуже добре!":score>=16?"Непоганий результат — є що повторити.":"Варто ще потренуватися!";
+  return;
+ }render();
+}
+function restart(){i=0;score=0;$("finish").classList.add("hide");$("quiz").classList.remove("hide");render();}
+$("reveal").onclick=showAnswer;$("next").onclick=next;
+document.addEventListener("keydown",e=>{
+ if(e.key>="1"&&e.key<="4"&&!revealed)select(Number(e.key)-1);
+ if(e.key==="ArrowRight"&&revealed)next();
+ if(e.key==="ArrowLeft"&&i>0&&!revealed){i--;render();}
+ if(e.key==="Enter"&&!revealed&&chosen!==null)showAnswer();
+});
+render();
+</script>
+</body>
+</html>
